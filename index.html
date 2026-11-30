@@ -6,267 +6,433 @@
   <title>Glynn County Electoral & Civic Systems Portfolio (2020–2028) | Jasmine Colbert</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --bg-card: #111827;
-      --bg-card-alt: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-blue: #3b82f6;
-      --accent-teal: #14b8a6;
-      --accent-amber: #f59e0b;
-      --accent-rose: #f43f5e;
-      --accent-purple: #8b5cf6;
-      --accent-emerald: #10b981;
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --blue-bg: #dbeafe;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --rose: #be123c;
+      --rose-bg: #ffe4e6;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --emerald: #047857;
+      --emerald-bg: #d1fae5;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 4rem;
+      font-size: 16px;
+      line-height: 1.65;
+      padding-bottom: 5rem;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent-blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1360px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Hero Header */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+    /* Non-Sticky Editorial Header (Zero viewport crowding!) */
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 2.25rem 0 1.75rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(12px);
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      padding: 2.5rem 0 2rem;
     }
-    .header-top {
+    .eyebrow-row {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1.5rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
+      margin-bottom: 0.85rem;
     }
-    .badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
-    .badge {
-      font-size: 0.72rem;
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.15);
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
     }
-    .badge-blue { background: rgba(59,130,246,0.18); color: #93c5fd; border-color: rgba(59,130,246,0.4); }
-    .badge-teal { background: rgba(20,184,166,0.18); color: #5eead4; border-color: rgba(20,184,166,0.4); }
-    .badge-purple { background: rgba(139,92,246,0.18); color: #c4b5fd; border-color: rgba(139,92,246,0.4); }
-    .badge-emerald { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
-    .badge-amber { background: rgba(245,158,11,0.18); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
-    .badge-rose { background: rgba(244,63,94,0.18); color: #fda4af; border-color: rgba(244,63,94,0.4); }
+    .pill-navy { background: #0f172a; color: #ffffff; }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); }
+    .pill-teal { background: var(--teal-bg); color: var(--teal); }
+    .pill-purple { background: var(--purple-bg); color: var(--purple); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-rose { background: var(--rose-bg); color: var(--rose); }
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald); }
 
-    h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
-    .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.3rem; max-width: 880px; }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .byline {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-top: 0.65rem;
+      max-width: 960px;
+    }
 
-    /* 3-Way Lens Switcher */
-    .lens-switcher {
+    /* Download Bar */
+    .download-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.35rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+      align-items: center;
+    }
+    .dl-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-subtle);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .dl-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Compact Sticky Lens Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      padding: 0.65rem 0;
+    }
+    .lens-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.75rem;
-      margin-top: 1.35rem;
-      background: rgba(15,23,42,0.75);
-      padding: 0.45rem;
-      border-radius: 0.85rem;
-      border: 1px solid var(--border);
     }
-    .lens-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 0.75rem 1rem;
-      border-radius: 0.6rem;
+    .lens-tab {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.8rem 1.15rem;
+      border-radius: 10px;
       cursor: pointer;
       text-align: left;
-      transition: all 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
+      transition: all 0.15s ease;
     }
-    .lens-btn:hover { background: rgba(255,255,255,0.04); color: #fff; }
-    .lens-btn.active-tech {
-      background: linear-gradient(135deg, rgba(139,92,246,0.25), rgba(59,130,246,0.15));
-      border-color: var(--accent-purple);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(139,92,246,0.2);
+    .lens-tab:hover {
+      border-color: var(--navy);
+      background: #ffffff;
     }
-    .lens-btn.active-civic {
-      background: linear-gradient(135deg, rgba(20,184,166,0.25), rgba(16,185,129,0.15));
-      border-color: var(--accent-teal);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(20,184,166,0.2);
+    .lens-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
     }
-    .lens-btn.active-partisan {
-      background: linear-gradient(135deg, rgba(59,130,246,0.28), rgba(37,99,235,0.18));
-      border-color: var(--accent-blue);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(59,130,246,0.25);
+    .lens-tab-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: block;
     }
-    .lens-title { font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; gap: 0.45rem; }
-    .lens-desc { font-size: 0.76rem; opacity: 0.85; }
+    .lens-tab-sub {
+      font-size: 0.82rem;
+      opacity: 0.85;
+      display: block;
+      margin-top: 0.15rem;
+    }
 
-    /* KPI Strip */
+    /* Headline KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin: 1.75rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin: 2rem 0;
     }
     .kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 0.85rem;
-      padding: 1.15rem 1.25rem;
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 1.35rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600; }
-    .kpi-val { font-size: 1.65rem; font-weight: 800; margin: 0.25rem 0; color: #fff; }
-    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .kpi-val {
+      font-family: Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0.25rem 0;
+    }
+    .kpi-sub {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
 
-    /* Sections & Cards */
+    /* Section Containers */
     .lens-view { display: none; }
     .lens-view.active { display: block; }
+
     .section-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .section-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-light);
     }
-    .section-title { font-size: 1.2rem; font-weight: 700; color: #fff; }
-    .section-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem; }
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+      max-width: 880px;
+    }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 1.25rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
-
+    /* Archetype Cards */
+    .archetype-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
     .archetype-card {
-      background: var(--bg-card-alt);
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 0.85rem;
-      padding: 1.15rem;
+      border-radius: 10px;
+      padding: 1.4rem;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.75rem;
     }
-    .archetype-card h3 { font-size: 1rem; font-weight: 700; color: #fff; }
-    .stat-pill-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .stat-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.2rem 0.55rem;
-      border-radius: 0.4rem;
-      background: rgba(15,23,42,0.8);
+    .archetype-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .archetype-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+    .metric-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .metric-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--navy);
       border: 1px solid var(--border);
     }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; border-radius: 0.65rem; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; text-align: left; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Callout Banner */
+    .callout-amber {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 6px solid #d97706;
+      padding: 1.15rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #78350f;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Clean High-Contrast Data Tables (Full-Height, No Cramped Scrollboxes) */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
     th {
-      background: #0f172a;
-      color: #cbd5e1;
-      font-weight: 700;
-      padding: 0.75rem 0.85rem;
-      border-bottom: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 800;
+      padding: 0.9rem 1rem;
+      border-bottom: 2px solid var(--border);
       white-space: nowrap;
     }
     td {
-      padding: 0.68rem 0.85rem;
-      border-bottom: 1px solid rgba(51,65,85,0.5);
-      color: #e2e8f0;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text);
+      vertical-align: top;
     }
-    tr:hover td { background: rgba(255,255,255,0.03); }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-
-    /* Controls & Filters */
-    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-    .filter-btn {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.4rem 0.85rem;
-      border-radius: 0.5rem;
-      font-size: 0.8rem;
+    tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tbody tr:hover td {
+      background: #eff6ff;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
       font-weight: 600;
-      cursor: pointer;
     }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent-blue);
-      color: #fff;
-      border-color: var(--accent-blue);
+
+    /* Filter Buttons & Search */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .filter-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
     }
     input[type="search"] {
-      background: #0f172a;
+      background: #ffffff;
       border: 1px solid var(--border);
-      color: #fff;
-      padding: 0.42rem 0.85rem;
-      border-radius: 0.5rem;
-      font-size: 0.82rem;
-      min-width: 240px;
+      color: var(--navy);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      min-width: 260px;
+    }
+    input[type="search"]:focus {
+      outline: 2px solid var(--blue);
+      border-color: var(--blue);
     }
 
-    /* Sliders & Simulator */
-    .sim-box {
-      background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.95));
-      border: 1px solid var(--accent-blue);
-      border-radius: 0.9rem;
-      padding: 1.35rem;
+    /* Simulator Box */
+    .sim-panel {
+      background: #f8fafc;
+      border: 2px solid var(--blue);
+      border-radius: 12px;
+      padding: 1.75rem;
     }
-    .slider-group { margin-bottom: 1.15rem; }
-    .slider-header { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; }
-    input[type="range"] { width: 100%; accent-color: var(--accent-blue); cursor: pointer; }
-    .bar-track {
+    .slider-block {
+      margin-bottom: 1.35rem;
+      background: #ffffff;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+    input[type="range"] {
       width: 100%;
-      height: 10px;
-      background: #0f172a;
-      border-radius: 999px;
-      overflow: hidden;
+      height: 8px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .slider-help {
+      font-size: 0.85rem;
+      color: var(--text-muted);
       margin-top: 0.35rem;
     }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
 
-    /* Code blocks */
+    /* SQL Code Blocks */
     pre {
-      background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: 0.65rem;
-      padding: 1rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 1.35rem;
       overflow-x: auto;
       font-family: "SFMono-Regular", Consolas, Menlo, monospace;
-      font-size: 0.79rem;
-      color: #a5b4fc;
-      line-height: 1.5;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      border: 1px solid #334155;
     }
-    .caveat-banner {
-      background: rgba(245,158,11,0.12);
-      border-left: 4px solid var(--accent-amber);
-      padding: 0.9rem 1.1rem;
-      border-radius: 0.5rem;
-      font-size: 0.84rem;
-      color: #fde68a;
-      margin: 1rem 0;
-    }
-    @media (max-width: 860px) {
-      .lens-switcher { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
+
+    @media (max-width: 960px) {
+      .lens-tabs { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .container { padding: 0 1.15rem; }
+      h1 { font-size: 1.85rem; }
     }
   </style>
 </head>
@@ -274,73 +440,76 @@
 
 <header>
   <div class="container">
-    <div class="header-top">
-      <div>
-        <div class="badge-row">
-          <span class="badge badge-purple">BigQuery Longitudinal Spine</span>
-          <span class="badge badge-teal">Non-Partisan Civic Audit (501c3)</span>
-          <span class="badge badge-blue">2028 Progressive Trajectory (501c4)</span>
-          <span class="badge badge-emerald">Zero-PII Aggregate Governance</span>
-        </div>
-        <h1>Glynn County Electoral &amp; Civic Systems Portfolio (2020–2028)</h1>
-        <p class="subtitle">
-          By <strong>Jasmine Colbert</strong> &mdash; A dual-lens political data engineering &amp; local systems case study examining voter registration inactivity, NCOA residential mobility, municipal meeting access, and multi-cycle turnout mobilization across all 14 precincts in Glynn County, Georgia.
-        </p>
-      </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <a href="Glynn_2028_Master_Portfolio_Workbook.xlsx" download class="filter-btn" style="text-decoration:none;">⬇ Master Workbook (.xlsx)</a>
-        <a href="Deliverable_2A_NonPartisan_Civic_Access_and_List_Maintenance_Report.docx" download class="filter-btn" style="text-decoration:none;">⬇ Civic Report (.docx)</a>
-        <a href="Deliverable_2B_Partisan_2028_Flipping_Glynn_Strategy_Memo.docx" download class="filter-btn" style="text-decoration:none;">⬇ 2028 Strategy Memo (.docx)</a>
-        <a href="Deliverable_5_Executive_Slide_Deck.pptx" download class="filter-btn" style="text-decoration:none;">⬇ Executive Deck (.pptx)</a>
-      </div>
+    <div class="eyebrow-row">
+      <span class="pill pill-navy">BigQuery Longitudinal Spine</span>
+      <span class="pill pill-teal">Non-Partisan Civic Audit (501c3)</span>
+      <span class="pill pill-blue">2028 Progressive Trajectory (501c4)</span>
+      <span class="pill pill-emerald">100% Aggregate &amp; Zero-PII Verified</span>
     </div>
+    <h1>Glynn County Electoral &amp; Civic Systems Portfolio (2020–2028)</h1>
+    <p class="byline">
+      <strong>By Jasmine Colbert</strong> &mdash; A dual-lens political data engineering and local systems study examining voter registration inactivity, USPS NCOA residential mobility, municipal meeting access, and multi-cycle turnout mobilization across all 14 precincts in Glynn County, Georgia.
+    </p>
 
-    <!-- 3-Way Lens Switcher -->
-    <div class="lens-switcher" role="tablist">
-      <button id="btn-civic" class="lens-btn active-civic" onclick="switchLens('civic')">
-        <div class="lens-title"><span>🏛️</span> Lens 1: Non-Partisan Civic &amp; List-Maintenance Study</div>
-        <div class="lens-desc">"Glynn in Plain Sight" — 4 Inactivity Archetypes, NCOA Mobility, 164-Meeting Timing Audit &amp; 65-Claim Hostile Audit</div>
-      </button>
-      <button id="btn-partisan" class="lens-btn" onclick="switchLens('partisan')">
-        <div class="lens-title"><span>🗳️</span> Lens 2: Progressive 2028 Multi-Cycle Trajectory</div>
-        <div class="lens-desc">"Moving the Needle in Glynn" — 2026 Midterm AV/EV Diagnostics, Racial EV Gap, &amp; Interactive 3-Lever 2028 Shift Simulator</div>
-      </button>
-      <button id="btn-tech" class="lens-btn" onclick="switchLens('tech')">
-        <div class="lens-title"><span>⚙️</span> Lens 3: Technical Data Spine &amp; SQL Playbook</div>
-        <div class="lens-desc">2020–2026 Polygon Precinct Crosswalk, Multi-Version Longitudinal BigQuery Engine, &amp; AV/EV Application Bug Fix</div>
-      </button>
+    <div class="download-bar">
+      <span class="dl-label">Download Deliverables:</span>
+      <a href="Glynn_2028_Master_Portfolio_Workbook.xlsx" download class="dl-btn">📊 Master Workbook (.xlsx)</a>
+      <a href="Deliverable_2A_NonPartisan_Civic_Access_and_List_Maintenance_Report.docx" download class="dl-btn">📄 Non-Partisan Civic Report (.docx)</a>
+      <a href="Deliverable_2B_Partisan_2028_Flipping_Glynn_Strategy_Memo.docx" download class="dl-btn">🗳️ 2028 Strategy Memo (.docx)</a>
+      <a href="Deliverable_4_SQL_and_Engineering_Playbook.docx" download class="dl-btn">⚙️ SQL &amp; Engineering Playbook (.docx)</a>
+      <a href="Deliverable_5_Executive_Slide_Deck.pptx" download class="dl-btn">📽️ Executive Slide Deck (.pptx)</a>
     </div>
   </div>
 </header>
 
+<!-- Compact Sticky Lens Bar -->
+<nav class="sticky-nav" aria-label="Portfolio Lens Switcher">
+  <div class="container">
+    <div class="lens-tabs">
+      <button id="tab-civic" class="lens-tab active" onclick="switchLens('civic')">
+        <span class="lens-tab-title">1. Non-Partisan Civic &amp; List-Maintenance Study</span>
+        <span class="lens-tab-sub">"Glynn in Plain Sight" • 4 Inactivity Archetypes, NCOA Mobility &amp; 65-Claim Audit</span>
+      </button>
+      <button id="tab-partisan" class="lens-tab" onclick="switchLens('partisan')">
+        <span class="lens-tab-title">2. Progressive 2028 Multi-Cycle Trajectory</span>
+        <span class="lens-tab-sub">"Moving the Needle" • 2026 Midterm AV/EV Diagnostics &amp; 3-Lever 2028 Shift Simulator</span>
+      </button>
+      <button id="tab-tech" class="lens-tab" onclick="switchLens('tech')">
+        <span class="lens-tab-title">3. Technical Data Spine &amp; BigQuery SQL Playbook</span>
+        <span class="lens-tab-sub">14-Precinct Longitudinal Spine, Polygon Crosswalk (CG01–CG06) &amp; AV/EV Bug Fix</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
 <main class="container">
 
-  <!-- Shared Top KPI Strip -->
+  <!-- Top KPI Summary Strip -->
   <div class="kpi-grid">
-    <div class="kpi-card">
+    <div class="kpi-card" style="border-top-color: var(--navy);">
       <div class="kpi-label">Aug 2026 Tier 0 Registered</div>
       <div class="kpi-val">68,944</div>
       <div class="kpi-sub">61,665 Active | 7,279 Inactive (10.56% Burden)</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card" style="border-top-color: var(--purple);">
       <div class="kpi-label">June → Aug 2026 Roll Shift</div>
       <div class="kpi-val">-2,919</div>
       <div class="kpi-sub">Inactives dropped from 10,198 (13.80%) to 7,279 (10.56%)</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card" style="border-top-color: var(--emerald);">
       <div class="kpi-label">Presidential Turnout Growth</div>
       <div class="kpi-val">+4.12 pp</div>
       <div class="kpi-sub">68.12% (2020 SOVC) → 72.24% (2024 SOVC)</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card" style="border-top-color: var(--blue);">
       <div class="kpi-label">Nov 2026 Midterm AV/EV</div>
       <div class="kpi-val">23,907</div>
       <div class="kpi-sub">44.5% White EV Rate vs. 34.3% Black EV Rate (-10.2 pp)</div>
     </div>
-    <div class="kpi-card">
+    <div class="kpi-card" style="border-top-color: var(--amber);">
       <div class="kpi-label">Civic Access Pre-6PM Rate</div>
       <div class="kpi-val">49.4%</div>
-      <div class="kpi-sub">81 of 164 Confirmed Meetings | 65 Claims Stress-Tested</div>
+      <div class="kpi-sub">81 of 164 Confirmed Meetings | 65 Claims Audited</div>
     </div>
   </div>
 
@@ -348,91 +517,91 @@
   <!-- LENS 1: NON-PARTISAN CIVIC & LIST-MAINTENANCE STUDY                 -->
   <!-- =================================================================== -->
   <section id="view-civic" class="lens-view active">
+
     <div class="section-card">
       <div class="section-header">
         <div>
           <div class="section-title">1. Four Neighborhood Archetypes of Voter Inactivity in Glynn County</div>
-          <div class="section-subtitle">Cross-tabulating Inactive Registration Burden against USPS NCOA Move Flags and 2024 Inactive Voting Rates disproves one-size-fits-all assumptions.</div>
+          <div class="section-subtitle">Cross-tabulating Inactive Registration Burden against USPS NCOA Move Flags and 2024 Inactive Voting Rates proves that "inactive status" is driven by four completely different neighborhood mechanisms.</div>
         </div>
-        <span class="badge badge-teal">Tier 0 Verified Baseline (n = 68,944)</span>
+        <span class="pill pill-teal">Tier 0 Verified Baseline (n = 68,944)</span>
       </div>
 
-      <div class="grid-4">
-        <div class="archetype-card" style="border-top: 3px solid var(--accent-rose);">
-          <div class="badge-row"><span class="badge badge-rose">501BWKS • Brunswick South</span></div>
-          <h3>Mail-Bounce &amp; "No-Contact" Aging</h3>
-          <div class="stat-pill-row">
-            <span class="stat-pill">18.64% Aug Burden (#1)</span>
-            <span class="stat-pill">26.49% June Burden</span>
-            <span class="stat-pill">44.95% NCOA (Lowest)</span>
-            <span class="stat-pill">+2.64 pp Turnout Growth</span>
+      <div class="archetype-grid">
+        <div class="archetype-card" style="border-top: 5px solid var(--rose);">
+          <div><span class="pill pill-rose">501BWKS • Brunswick South (Howard Coffin Park)</span></div>
+          <h3>Administrative Mail-Bounce &amp; "No-Contact" Aging</h3>
+          <div class="metric-list">
+            <span class="metric-tag">18.64% Aug Burden (#1)</span>
+            <span class="metric-tag">26.49% June Burden</span>
+            <span class="metric-tag">44.95% NCOA (Lowest)</span>
+            <span class="metric-tag">+2.64 pp Turnout Growth</span>
           </div>
-          <p style="font-size:0.82rem; color:var(--text-muted);">
-            Carries the highest inactive burden in Glynn County yet the <strong>lowest USPS NCOA move prevalence</strong> among focal precincts and a median registration tenure of 9 years. Long-term residents in Census Tract 8 are not moving away; informal intra-neighborhood moves and missing multi-unit apartment designators cause official mail to bounce under O.C.G.A. &sect; 21-2-234.
+          <p>
+            Carries the <strong>highest inactive burden in Glynn County</strong> yet the <strong>lowest USPS NCOA move rate</strong> among focal precincts and a median registration tenure of 9 years. Long-term residents in Census Tract 8 are not moving away; informal intra-neighborhood moves and missing multi-unit apartment numbers cause election mail to bounce under O.C.G.A. &sect; 21-2-234.
           </p>
         </div>
 
-        <div class="archetype-card" style="border-top: 3px solid var(--accent-amber);">
-          <div class="badge-row"><span class="badge badge-amber">502BWKC • Brunswick Central</span></div>
-          <h3>Structural Turnout Depression</h3>
-          <div class="stat-pill-row">
-            <span class="stat-pill">10.09% Aug Burden (Avg)</span>
-            <span class="stat-pill">49.11% 2024 Turnout (Lowest)</span>
-            <span class="stat-pill">7.63% Inactive Voted 24</span>
+        <div class="archetype-card" style="border-top: 5px solid var(--amber);">
+          <div><span class="pill pill-amber">502BWKC • Brunswick Central (Urbana-Perry Parks)</span></div>
+          <h3>Chronic Structural Turnout Depression</h3>
+          <div class="metric-list">
+            <span class="metric-tag">10.09% Aug Burden (Avg)</span>
+            <span class="metric-tag">49.11% 2024 Turnout (Lowest)</span>
+            <span class="metric-tag">7.63% Inactive Voted 24</span>
           </div>
-          <p style="font-size:0.82rem; color:var(--text-muted);">
-            Inactive burden (10.09%) is actually below the county baseline (10.56%), refuting claims of administrative roll bloat. Instead, Urbana-Perry Parks suffers acute participation depression driven by &gt;30% poverty, 60–70% renter share, vehicle access deficits, and political alienation.
+          <p>
+            Inactive burden (10.09%) is actually below the county average (10.56%), refuting claims of administrative roll bloat. Instead, Brunswick Central suffers acute participation depression driven by &gt;30% poverty, 60–70% renter occupancy, vehicle access deficits, and deep institutional alienation.
           </p>
         </div>
 
-        <div class="archetype-card" style="border-top: 3px solid var(--accent-purple);">
-          <div class="badge-row"><span class="badge badge-purple">500BWKN • Brunswick North</span></div>
-          <h3>Campus &amp; Workforce Renter Mobility</h3>
-          <div class="stat-pill-row">
-            <span class="stat-pill">15.75% Aug Burden (#3)</span>
-            <span class="stat-pill">Median Age: 35 Yrs (Youngest)</span>
-            <span class="stat-pill">17.50% Inactive Voted 24</span>
+        <div class="archetype-card" style="border-top: 5px solid var(--purple);">
+          <div><span class="pill pill-purple">500BWKN • Brunswick North (College Place UMC)</span></div>
+          <h3>Campus &amp; Young Workforce Renter Mobility</h3>
+          <div class="metric-list">
+            <span class="metric-tag">15.75% Aug Burden (#3)</span>
+            <span class="metric-tag">Median Age: 35 Yrs (Youngest)</span>
+            <span class="metric-tag">17.50% Inactive Voted 24</span>
           </div>
-          <p style="font-size:0.82rem; color:var(--text-muted);">
-            Adjacent to the College of Coastal Georgia (CCGA) and Southeast Georgia Health System apartment corridors. Young renters move between apartment units (triggering mail returns) but participate at <strong>more than double the rate</strong> of Central's inactive voters (17.50% vs. 7.63%).
+          <p>
+            Adjacent to the College of Coastal Georgia (CCGA) and Southeast Georgia Health System apartment corridors. Young renters move frequently between apartments (triggering mail returns) but voted in 2024 at <strong>more than double the rate</strong> of Central's inactive voters (17.50% vs. 7.63%).
           </p>
         </div>
 
-        <div class="archetype-card" style="border-top: 3px solid var(--accent-teal);">
-          <div class="badge-row"><span class="badge badge-teal">201SSIN &amp; 203SSIS • St. Simons</span></div>
-          <h3>Affluent Seasonal &amp; Retiree NCOA</h3>
-          <div class="stat-pill-row">
-            <span class="stat-pill">6.52%–7.28% Burden (Low)</span>
-            <span class="stat-pill">71.8%–72.7% NCOA (#1)</span>
-            <span class="stat-pill">87.04% CG02 Turnout</span>
+        <div class="archetype-card" style="border-top: 5px solid var(--teal);">
+          <div><span class="pill pill-teal">201SSIN &amp; 203SSIS • St. Simons Island</span></div>
+          <h3>Affluent Seasonal &amp; Retiree Formal NCOA Tracking</h3>
+          <div class="metric-list">
+            <span class="metric-tag">6.52%–7.28% Burden (Low)</span>
+            <span class="metric-tag">71.8%–72.7% NCOA (#1)</span>
+            <span class="metric-tag">87.04% Island Turnout</span>
           </div>
-          <p style="font-size:0.82rem; color:var(--text-muted);">
-            Overwhelmingly driven by formal USPS NCOA forwarding (&gt;71%) among older (median age 48–50), high-income homeowners, retirees, and seasonal residents with zero transportation or early-voting access friction.
+          <p>
+            Overwhelmingly driven by formal USPS NCOA mail forwarding (&gt;71%) among older (median age 48–50), high-income homeowners, retirees, and seasonal/second-home residents who face zero transit or early-voting friction.
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Interactive Scatter / Visual Chart: Inactive Burden vs NCOA Rate -->
-    <div class="grid-2">
-      <div class="section-card">
+    <div class="two-col">
+      <div class="section-card" style="margin-bottom:0;">
         <div class="section-header">
           <div>
-            <div class="section-title">2. Inactive Burden % vs. Inactive NCOA Mobility %</div>
-            <div class="section-subtitle">Notice the inverse clustering: Mainland urban/mixed precincts have high burden but low NCOA; Barrier Islands have low burden but &gt;68% NCOA.</div>
+            <div class="section-title">2. Inactive Burden % vs. NCOA Mobility %</div>
+            <div class="section-subtitle">Mainland precincts cluster at High Burden / Low NCOA; Barrier Islands cluster at Low Burden / High NCOA (&gt;68%).</div>
           </div>
         </div>
-        <div id="scatter-container" style="width:100%; height:320px; position:relative; background:#090d16; border:1px solid var(--border); border-radius:0.65rem; padding:1rem;"></div>
+        <div id="scatter-container" style="width:100%; height:380px; background:#ffffff; border:1px solid var(--border); border-radius:8px; padding:0.75rem;"></div>
       </div>
 
-      <div class="section-card">
+      <div class="section-card" style="margin-bottom:0;">
         <div class="section-header">
           <div>
-            <div class="section-title">3. Longitudinal Roll Shift: June 2026 vs. August 2026 Tier 0</div>
-            <div class="section-subtitle">2,919 inactive records transitioned off the roll between June 10 and August 21, 2026—led by 501BWKS (-464) and 304BAL (-430).</div>
+            <div class="section-title">3. June 2026 → August 2026 Roll Shift</div>
+            <div class="section-subtitle">2,919 inactive records transitioned off the roll between June 10 and August 21, 2026 across all 14 precincts.</div>
           </div>
         </div>
-        <div id="shift-bars-container" style="max-height:320px; overflow-y:auto; padding-right:0.5rem;"></div>
+        <div id="shift-bars-container"></div>
       </div>
     </div>
 
@@ -441,20 +610,20 @@
       <div class="section-header">
         <div>
           <div class="section-title">4. Phase 3/4 Civic Access Baseline: Municipal &amp; Authority Meeting Timing Census</div>
-          <div class="section-subtitle">174 Dated Meeting Records Audited (164 Confirmed, 10 Cancelled) Across 16 Local Governing, Planning, Infrastructure &amp; Housing Bodies (Oct 2025 – Oct 2026)</div>
+          <div class="section-subtitle">174 Dated Meeting Records Audited (164 Confirmed, 10 Cancelled) Across 16 Governing, Planning, Utility &amp; Housing Bodies (Oct 2025 – Oct 2026)</div>
         </div>
-        <span class="badge badge-amber">81 of 164 Confirmed Meetings (49.4%) Before 6:00 PM</span>
+        <span class="pill pill-amber">81 of 164 Confirmed Meetings (49.4%) Before 6:00 PM</span>
       </div>
 
-      <div class="caveat-banner">
-        <strong>Mandatory Phase 4 Epistemological Guardrails:</strong> (1) The <strong>49.39% (81/164)</strong> pre-6:00 PM figure is a <em>meeting-frequency statistic only</em>; it is not standalone proof of political power or decision consequence. (2) Exactly <strong>21 of 164 confirmed rows</strong> rely on recorded video archive timestamps where a scheduled start time was unavailable in the primary notice.
+      <div class="callout-amber">
+        <strong>Mandatory Phase 4 Epistemological Guardrails:</strong> (1) The <strong>49.39% (81 of 164)</strong> pre-6:00 PM figure is a <em>meeting-frequency statistic only</em>; it is not standalone proof of political power or decision consequence. (2) Exactly <strong>21 of 164 confirmed rows</strong> rely on recorded video archive timestamps where a scheduled start time was unavailable in the primary notice.
       </div>
 
       <div class="table-wrap">
         <table id="civic-bodies-table">
           <thead>
             <tr>
-              <th>Body Code</th>
+              <th>Code</th>
               <th>Governing / Authority Body</th>
               <th>Decision Role</th>
               <th class="num">Confirmed Meetings</th>
@@ -463,7 +632,7 @@
               <th class="num">Workday (&lt;5 PM)</th>
               <th class="num">Adjacent (5–5:59 PM)</th>
               <th class="num">Evening (&ge;6 PM)</th>
-              <th>Empirical Pattern &amp; Audit Label</th>
+              <th>Empirical Pattern &amp; Audit Note</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -475,11 +644,11 @@
     <div class="section-card">
       <div class="section-header">
         <div>
-          <div class="section-title">5. Phase 4 Hostile Claims Audit Explorer (65 Claims Stress-Tested)</div>
-          <div class="section-subtitle">Transparent research governance: Every claim is tested against primary sources (S01–S85) and assigned an enforceable publication gate.</div>
+          <div class="section-title">5. Phase 4 Hostile Claims Audit Explorer (All 65 Audited Claims)</div>
+          <div class="section-subtitle">Every quantitative and qualitative claim is stress-tested against primary sources (S01–S85) and assigned an enforceable publication gate.</div>
         </div>
         <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterClaims('ALL', this)">All (65)</button>
+          <button class="filter-btn active" onclick="filterClaims('ALL', this)">All Claims (65)</button>
           <button class="filter-btn" onclick="filterClaims('APPROVED', this)">Approved (13)</button>
           <button class="filter-btn" onclick="filterClaims('APPROVED WITH LIMITATION', this)">Approved w/ Limitation (35)</button>
           <button class="filter-btn" onclick="filterClaims('HOLD', this)">Hold (15)</button>
@@ -487,106 +656,104 @@
           <input type="search" id="claim-search" placeholder="Search claims, Reynolds, Land Bank..." oninput="renderClaimsTable()" />
         </div>
       </div>
-      <div class="table-wrap" style="max-height: 440px; overflow-y: auto;">
+      <div class="table-wrap">
         <table id="claims-table">
           <thead>
             <tr>
-              <th>ID</th>
-              <th>Status Gate</th>
-              <th>Section</th>
+              <th style="width:90px;">Claim ID</th>
+              <th style="width:190px;">Publication Gate</th>
+              <th style="width:150px;">Section</th>
               <th>Original Claim</th>
               <th>Approved Public Wording</th>
-              <th>Required Caveat / Blocker</th>
+              <th>Required Caveat / Evidence Blocker</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
     </div>
+
   </section>
 
   <!-- =================================================================== -->
   <!-- LENS 2: PARTISAN PROGRESSIVE 2028 MULTI-CYCLE TRAJECTORY            -->
   <!-- =================================================================== -->
   <section id="view-partisan" class="lens-view">
-    <div class="grid-2">
-      <!-- Interactive 3-Lever 2028 Simulator -->
-      <div class="section-card sim-box">
-        <div class="section-header" style="border-bottom-color: rgba(59,130,246,0.3);">
-          <div>
-            <span class="badge badge-blue">Interactive 2028 Trajectory Model</span>
-            <div class="section-title" style="margin-top:0.35rem;">3-Lever 2028 Precinct &amp; County Shift Simulator</div>
-            <div class="section-subtitle">Adjust the sliders to model how combining Inactive Reactivation, Active Black/Base Midterm Drop-Off Recovery, and Growth-Corridor Registration shifts margins across the 6 priority precincts and countywide.</div>
-          </div>
-        </div>
 
-        <div class="slider-group">
-          <div class="slider-header">
-            <span>Lever 1: Recoverable Inactive Reactivation Rate (1,053 Engaged Inactives who voted in 2024)</span>
-            <strong id="lbl-lever1" style="color:var(--accent-teal);">35%</strong>
-          </div>
-          <input type="range" id="sld-lever1" min="0" max="100" value="35" oninput="updateSimulator()" />
-          <div style="font-size:0.75rem; color:var(--text-muted);">Applies +3 (Persistent 2020 &amp; 2024) and +2 (Voted 2024 while Inactive) address-affirmation outreach.</div>
-        </div>
-
-        <div class="slider-group">
-          <div class="slider-header">
-            <span>Lever 2: Unvoted Active Black &amp; Base Turnout Recovery (7,332 Unvoted Active Black Voters in Nov 2026)</span>
-            <strong id="lbl-lever2" style="color:var(--accent-blue);">25%</strong>
-          </div>
-          <input type="range" id="sld-lever2" min="0" max="75" value="25" oninput="updateSimulator()" />
-          <div style="font-size:0.75rem; color:var(--text-muted);">Closes the 10.2 pp racial early voting gap via microtransit shuttles, relational organizing &amp; VBM ballot chase.</div>
-        </div>
-
-        <div class="slider-group">
-          <div class="slider-header">
-            <span>Lever 3: Growth-Corridor &amp; Campus New Registration Expansion (500BWKN, 304BAL, 402EGLYN)</span>
-            <strong id="lbl-lever3" style="color:var(--accent-purple);">15%</strong>
-          </div>
-          <input type="range" id="sld-lever3" min="0" max="50" value="15" oninput="updateSimulator()" />
-          <div style="font-size:0.75rem; color:var(--text-muted);">Captures new young renters, CCGA students, and healthcare workforce movers across 2027–2028 lease cycles.</div>
-        </div>
-
-        <div style="background:#090d16; border:1px solid var(--border); border-radius:0.75rem; padding:1.1rem; margin-top:1rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-            <div>
-              <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">6-Priority-Precinct Cumulative Net Shift</div>
-              <div id="sim-net-votes" style="font-size:1.85rem; font-weight:800; color:var(--accent-emerald);">+1,842 Net Dem Votes</div>
-              <div id="sim-6p-status" style="font-size:0.82rem; color:#93c5fd;">Flips the 6-Precinct Cumulative Basket (-185 in 2024 → +1,657 Projected)</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Countywide Total Net Votes Added</div>
-              <div id="sim-county-votes" style="font-size:1.45rem; font-weight:800; color:#fff;">+2,615 Votes</div>
-              <div id="sim-precincts-won" style="font-size:0.82rem; color:var(--accent-teal);">5 of 6 Priority Precincts Won/Flipped</div>
-            </div>
+    <div class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="pill pill-blue">Interactive 2028 Multi-Cycle Model</span>
+          <div class="section-title" style="margin-top:0.4rem;">1. Three-Lever 2028 Precinct &amp; County Leftward Shift Simulator</div>
+          <div class="section-subtitle">
+            In 2024, across the 6 priority target precincts (202SSIC, 302CGLYN, 104JI, 501BWKS, 304BAL, 402EGLYN), the cumulative partisan gap across 16,105 cast ballots was <strong>just 185 votes (7,901 Harris vs. 8,086 Trump)</strong>—while <strong>14,018 registered voters stayed home</strong> and <strong>3,504 sit on the August 2026 inactive roll</strong>. Use the sliders below to model how combining our three empirical levers moves the needle toward 2028.
           </div>
         </div>
       </div>
 
-      <!-- Simulated Precinct Breakdown Table -->
-      <div class="section-card">
-        <div class="section-header">
-          <div>
-            <div class="section-title">Live 2028 Priority Precinct Shift Projection</div>
-            <div class="section-subtitle">Real-time precinct vote-deficit closure across the 6 'Flipping Glynn' target precincts + urban core anchors.</div>
+      <div class="two-col" style="margin-bottom:0;">
+        <div class="sim-panel">
+          <div class="slider-block">
+            <div class="slider-top">
+              <span>Lever 1: Recoverable Inactive Reactivation Rate</span>
+              <span id="lbl-lever1" class="pill pill-teal" style="font-size:0.95rem;">35%</span>
+            </div>
+            <input type="range" id="sld-lever1" min="0" max="100" value="35" oninput="updateSimulator()" />
+            <div class="slider-help">Targets the 1,053 Engaged Inactives who voted in 2024 (+3 Persistent &amp; +2 Engaged tiers) via address-affirmation clinics &amp; VBM cure.</div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <span>Lever 2: Unvoted Active Black &amp; Base Turnout Recovery</span>
+              <span id="lbl-lever2" class="pill pill-blue" style="font-size:0.95rem;">25%</span>
+            </div>
+            <input type="range" id="sld-lever2" min="0" max="75" value="25" oninput="updateSimulator()" />
+            <div class="slider-help">Mobilizes the 7,332 active Black registrants who had not voted early in Nov 2026 (closing the 10.2 pp racial EV gap).</div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <span>Lever 3: Growth-Corridor &amp; Campus New Registration</span>
+              <span id="lbl-lever3" class="pill pill-purple" style="font-size:0.95rem;">15%</span>
+            </div>
+            <input type="range" id="sld-lever3" min="0" max="50" value="15" oninput="updateSimulator()" />
+            <div class="slider-help">Captures new young renters, CCGA students, and healthcare workers across 2027–2028 lease cycles in 500BWKN, 304BAL &amp; 402EGLYN.</div>
+          </div>
+
+          <div style="background:#0f172a; color:#ffffff; border-radius:10px; padding:1.35rem; margin-top:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <div style="font-size:0.78rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">6-Priority-Precinct Net Dem Gain</div>
+                <div id="sim-net-votes" style="font-family:Georgia,serif; font-size:2rem; font-weight:800; color:#34d399;">+1,842 Net Votes</div>
+                <div id="sim-6p-status" style="font-size:0.9rem; color:#e2e8f0; margin-top:0.2rem;">Flips the 6-Precinct Basket (-185 in 2024 → +1,657 Projected)</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; text-transform:uppercase; color:#94a3b8; font-weight:700;">Countywide Total Net Gain</div>
+                <div id="sim-county-votes" style="font-family:Georgia,serif; font-size:1.65rem; font-weight:800; color:#ffffff;">+2,615 Votes</div>
+                <div id="sim-precincts-won" style="font-size:0.9rem; color:#5eead4; margin-top:0.2rem;">5 of 6 Priority Precincts Won/Flipped</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="table-wrap">
-          <table id="sim-table">
-            <thead>
-              <tr>
-                <th>Precinct</th>
-                <th>Role</th>
-                <th class="num">2024 Margin</th>
-                <th class="num">Inact. Gain</th>
-                <th class="num">Base Turnout Gain</th>
-                <th class="num">Growth Gain</th>
-                <th class="num">2028 Proj. Margin</th>
-                <th>Outcome</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+
+        <div>
+          <div class="table-wrap">
+            <table id="sim-table">
+              <thead>
+                <tr>
+                  <th>Precinct</th>
+                  <th>Strategic Role</th>
+                  <th class="num">2024 Margin</th>
+                  <th class="num">Inact. Gain</th>
+                  <th class="num">Turnout Gain</th>
+                  <th class="num">Growth Gain</th>
+                  <th class="num">2028 Proj. Margin</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -595,10 +762,10 @@
     <div class="section-card">
       <div class="section-header">
         <div>
-          <div class="section-title">November 2026 Midterm AV/EV &amp; Racial Early-Voting Gap Diagnostics</div>
-          <div class="section-subtitle">23,907 verified early/mail ballots cast across Glynn County. Compare active Black vs. White early voting rates and unvoted active mobilization pools entering Election Day.</div>
+          <div class="section-title">2. November 2026 Midterm AV/EV &amp; Racial Early-Voting Gap Diagnostics (All 14 Precincts)</div>
+          <div class="section-subtitle">23,907 verified early/mail ballots cast across Glynn County (after removing unreturned mail ballot applications). Compare active Black vs. White early voting rates and unvoted active mobilization pools entering Election Day.</div>
         </div>
-        <span class="badge badge-blue">7,332 Unvoted Active Black Registrants Identified Pre-E-Day</span>
+        <span class="pill pill-blue">7,332 Unvoted Active Black Registrants Identified Pre-E-Day</span>
       </div>
       <div class="table-wrap">
         <table id="partisan-avev-table">
@@ -608,38 +775,40 @@
               <th>Analytical Label</th>
               <th>2028 Strategic Role</th>
               <th class="num">Aug 2026 Active</th>
-              <th class="num">Nov 2026 Total AV/EV Cast</th>
+              <th class="num">Nov 2026 AV/EV Cast</th>
               <th class="num">AV/EV % of Active</th>
-              <th class="num">AV/EV Dem Primary</th>
-              <th class="num">AV/EV Gen-Only (No Primary)</th>
+              <th class="num">Dem Primary Voters</th>
+              <th class="num">Gen-Only (No Primary)</th>
               <th class="num">Black EV Cast</th>
               <th class="num">Black Unvoted Active</th>
               <th class="num">Black EV Rate %</th>
               <th class="num">White EV Rate %</th>
-              <th class="num">Racial EV Gap (pp)</th>
+              <th class="num">Racial EV Gap</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
     </div>
+
   </section>
 
   <!-- =================================================================== -->
   <!-- LENS 3: TECHNICAL DATA SPINE, CROSSWALK & SQL PLAYBOOK              -->
   <!-- =================================================================== -->
   <section id="view-tech" class="lens-view">
+
     <div class="section-card">
       <div class="section-header">
         <div>
-          <div class="section-title">1. Master 14-Precinct Reconciled Longitudinal Spine (2020 → 2024 → June 2026 → Aug 2026 → Nov 2026)</div>
-          <div class="section-subtitle">Filter across all 14 current analytical precincts to inspect how pre-purge June counts reconcile with the August Tier 0 baseline and November 2026 midterm returns.</div>
+          <div class="section-title">1. Master 14-Precinct Reconciled Longitudinal Spine (June 2026 → Aug 2026 Tier 0 → Nov 2026)</div>
+          <div class="section-subtitle">Complete precinct-level reconciliation showing pre-purge June 2026 registration vs. the August 2026 Tier 0 baseline, NCOA prevalence, and November 2026 midterm early voting returns.</div>
         </div>
         <div class="filter-bar">
           <button class="filter-btn active" onclick="filterPrecincts('ALL', this)">All 14 Precincts</button>
           <button class="filter-btn" onclick="filterPrecincts('CIVIC', this)">5 Civic Case Studies</button>
           <button class="filter-btn" onclick="filterPrecincts('PARTISAN', this)">6 Flip/Secure Targets</button>
-          <button class="filter-btn" onclick="filterPrecincts('CLEAN', this)">4 Clean Individual 20-24 Geographies</button>
+          <button class="filter-btn" onclick="filterPrecincts('CLEAN', this)">4 Clean Individual Geographies</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -649,7 +818,7 @@
               <th>Code</th>
               <th>Precinct Name</th>
               <th>Region</th>
-              <th>Comp. Group</th>
+              <th>Group</th>
               <th class="num">June 26 Reg</th>
               <th class="num">June 26 Inact</th>
               <th class="num">June Burden %</th>
@@ -673,7 +842,7 @@
           <div class="section-title">2. Polygon-Verified Precinct Crosswalk (CG01–CG06 Exact Comparison Groups)</div>
           <div class="section-subtitle">Reconciles 2020 (20 reporting VTDs) and 2024 (17 reporting precincts) to the current 14-precinct map adopted Jan 13, 2026 without fractional voter interpolation.</div>
         </div>
-        <span class="badge badge-emerald">100% SOVC Reconciliation: PASS</span>
+        <span class="pill pill-emerald">100% SOVC Reconciliation: PASS</span>
       </div>
       <div class="table-wrap">
         <table id="cg-table">
@@ -697,14 +866,14 @@
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="section-card">
+    <div class="two-col">
+      <div class="section-card" style="margin-bottom:0;">
         <div class="section-header">
           <div>
-            <div class="section-title">3. Multi-Version Canonical Longitudinal Voter Query</div>
+            <div class="section-title">3. Multi-Version Canonical Longitudinal Query</div>
             <div class="section-subtitle">Embeds immutable snapshot_date &amp; modular reactivation buckets across DNC Phoenix / BigQuery tables.</div>
           </div>
-          <span class="badge badge-purple">BigQuery SQL</span>
+          <span class="pill pill-purple">BigQuery SQL</span>
         </div>
         <pre><code>SELECT
   CURRENT_DATE() AS snapshot_date,
@@ -736,13 +905,13 @@ WHERE p.state_code = 'GA' AND UPPER(p.county_name) = 'GLYNN'
   AND p.reg_voter_flag = TRUE AND pr.is_active = TRUE;</code></pre>
       </div>
 
-      <div class="section-card">
+      <div class="section-card" style="margin-bottom:0;">
         <div class="section-header">
           <div>
-            <div class="section-title">4. The 2026 AV/EV Cast-Vote Bug Fix &amp; Ballot-Chase Logic</div>
+            <div class="section-title">4. The 2026 AV/EV Cast-Vote Bug Fix</div>
             <div class="section-subtitle">Eliminating source_Application_Status = 'A' inflation across 30+ BigQuery reporting sheets.</div>
           </div>
-          <span class="badge badge-emerald">Production Bug Fix</span>
+          <span class="pill pill-emerald">Production Bug Fix</span>
         </div>
         <pre><code>-- BEFORE (BUGGY): Counted approved mail ballot applications (source_Application_Status = 'A')
 -- as cast votes even when the voter never returned the ballot.
@@ -774,6 +943,7 @@ WHERE UPPER(person.county_name) = 'GLYNN'
 GROUP BY 1, 2;</code></pre>
       </div>
     </div>
+
   </section>
 
 </main>
@@ -3643,12 +3813,8 @@ function switchLens(lens) {
   document.querySelectorAll('.lens-view').forEach(el => el.classList.remove('active'));
   document.getElementById('view-' + lens).classList.add('active');
 
-  const btnCivic = document.getElementById('btn-civic');
-  const btnPartisan = document.getElementById('btn-partisan');
-  const btnTech = document.getElementById('btn-tech');
-  btnCivic.className = 'lens-btn' + (lens === 'civic' ? ' active-civic' : '');
-  btnPartisan.className = 'lens-btn' + (lens === 'partisan' ? ' active-partisan' : '');
-  btnTech.className = 'lens-btn' + (lens === 'tech' ? ' active-tech' : '');
+  document.querySelectorAll('.lens-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + lens).classList.add('active');
 }
 
 function fmtNum(n) {
@@ -3660,50 +3826,68 @@ function fmtPct(p, digits=1) {
   return (Number(p) * 100).toFixed(digits) + '%';
 }
 
-// 1. Render Scatter Plot (Burden vs NCOA)
+// 1. Render High-Contrast Light Scatter Plot (Burden vs NCOA) with smart label offsets
 function renderScatter() {
   const container = document.getElementById('scatter-container');
   const w = container.clientWidth || 560;
-  const h = 290;
-  const padL = 50, padR = 30, padT = 20, padB = 35;
+  const h = 355;
+  const padL = 55, padR = 45, padT = 25, padB = 42;
 
-  let svg = `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}">`;
-  // Grid lines
+  let svg = `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" style="font-family:Inter,sans-serif;">`;
   for (let xPct = 35; xPct <= 80; xPct += 15) {
     const x = padL + ((xPct - 35) / 45) * (w - padL - padR);
-    svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${h-padB}" stroke="#1e293b" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${x}" y="${h-10}" fill="#64748b" font-size="11" text-anchor="middle">${xPct}% NCOA</text>`;
+    svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${h-padB}" stroke="#e2e8f0" stroke-width="1.5"/>`;
+    svg += `<text x="${x}" y="${h-14}" fill="#475569" font-size="12" font-weight="600" text-anchor="middle">${xPct}% NCOA</text>`;
   }
   for (let yPct = 5; yPct <= 20; yPct += 5) {
     const y = (h - padB) - ((yPct - 4) / 17) * (h - padT - padB);
-    svg += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="#1e293b" stroke-dasharray="3,3"/>`;
-    svg += `<text x="${padL-8}" y="${y+4}" fill="#64748b" font-size="11" text-anchor="end">${yPct}%</text>`;
+    svg += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1.5"/>`;
+    svg += `<text x="${padL-10}" y="${y+4}" fill="#475569" font-size="12" font-weight="600" text-anchor="end">${yPct}%</text>`;
   }
+
+  // Custom label nudges to prevent overlapping text
+  const labelOffsets = {
+    "501BWKS": {dx: 10, dy: 4},
+    "402EGLYN": {dx: 10, dy: -4},
+    "500BWKN": {dx: 10, dy: 12},
+    "304BAL": {dx: 10, dy: 4},
+    "303NGLYN": {dx: -55, dy: -6},
+    "302CGLYN": {dx: 10, dy: -5},
+    "502BWKC": {dx: 10, dy: 10},
+    "104JI": {dx: -38, dy: -8},
+    "301WGLYN": {dx: 10, dy: 4},
+    "101SGLYN": {dx: 10, dy: 4},
+    "102BLY": {dx: -45, dy: 4},
+    "203SSIS": {dx: -50, dy: -6},
+    "201SSIN": {dx: 10, dy: 4},
+    "202SSIC": {dx: -52, dy: 12}
+  };
 
   SPINE.precincts.forEach(p => {
     const ncoaPct = p.aug2026_inactive_ncoa_rate * 100;
     const burdenPct = p.aug2026_burden_ratio * 100;
     const cx = padL + ((ncoaPct - 35) / 45) * (w - padL - padR);
     const cy = (h - padB) - ((burdenPct - 4) / 17) * (h - padT - padB);
-    const r = Math.max(6, Math.min(15, Math.sqrt(p.aug2026_inactive) * 0.45));
-    let color = '#3b82f6';
-    if (p.region.includes('Urban')) color = '#f43f5e';
-    else if (p.region.includes('Island')) color = '#14b8a6';
-    else if (p.partisan_target && p.partisan_target.includes('Shift')) color = '#f59e0b';
+    const r = Math.max(7, Math.min(16, Math.sqrt(p.aug2026_inactive) * 0.45));
+    let color = '#1d4ed8';
+    if (p.region.includes('Urban')) color = '#be123c';
+    else if (p.region.includes('Island')) color = '#0f766e';
+    else if (p.partisan_target && p.partisan_target.includes('Shift')) color = '#d97706';
 
-    svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" fill-opacity="0.8" stroke="#fff" stroke-width="1.2">
-      <title>${p.code} (${p.label}): Burden ${burdenPct.toFixed(2)}%, Inactive NCOA ${ncoaPct.toFixed(1)}%, Inactive Count ${p.aug2026_inactive}</title>
+    const off = labelOffsets[p.code] || {dx: r + 5, dy: 4};
+    svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.5">
+      <title>${p.code} (${p.label}): Aug Burden ${burdenPct.toFixed(2)}%, Inactive NCOA ${ncoaPct.toFixed(1)}%, Inactive Count ${p.aug2026_inactive}</title>
     </circle>`;
-    svg += `<text x="${cx + r + 4}" y="${cy + 4}" fill="#e2e8f0" font-size="10.5" font-weight="600">${p.code}</text>`;
+    svg += `<text x="${cx + off.dx}" y="${cy + off.dy}" fill="#0f172a" font-size="11.5" font-weight="700">${p.code}</text>`;
   });
   svg += `</svg>`;
   container.innerHTML = svg;
 }
 
-// 2. Render Longitudinal Shift Bars
+// 2. Render Longitudinal Shift Bars (Full visibility, high contrast)
 function renderShiftBars() {
   const container = document.getElementById('shift-bars-container');
-  const sorted = [...SPINE.precincts].sort((a,b) => (b.june2026_burden_ratio || 0) - (a.june2026_burden_ratio || 0));
+  const sorted = [...SPINE.precincts].sort((a,b) => (b.june2026_burden_ratio || 0) - (a.june2026_burden_ratio || 0)).slice(0, 8);
   let html = '';
   sorted.forEach(p => {
     const jB = ((p.june2026_burden_ratio || 0) * 100).toFixed(1);
@@ -3711,14 +3895,14 @@ function renderShiftBars() {
     const diff = (p.aug2026_inactive - (p.june2026_inactive_total || 0));
     const diffStr = diff <= 0 ? `${diff}` : `+${diff}`;
     html += `
-      <div style="margin-bottom:0.75rem; font-size:0.8rem;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:0.2rem;">
-          <strong>${p.code} <span style="color:var(--text-muted); font-weight:400;">(${p.label})</span></strong>
-          <span>June: <strong style="color:#f59e0b;">${jB}%</strong> (${p.june2026_inactive_total}) &rarr; Aug: <strong style="color:#38bdf8;">${aB}%</strong> (${p.aug2026_inactive}) <span class="badge badge-purple" style="padding:0.05rem 0.4rem;">${diffStr}</span></span>
+      <div style="margin-bottom:0.85rem; font-size:0.9rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+          <strong style="color:#0f172a;">${p.code} <span style="color:#475569; font-weight:500;">(${p.label.split(' (')[0]})</span></strong>
+          <span style="color:#334155;">June: <strong style="color:#b45309;">${jB}%</strong> &rarr; Aug: <strong style="color:#1d4ed8;">${aB}%</strong> <span class="pill pill-purple" style="padding:0.1rem 0.45rem; font-size:0.75rem;">${diffStr}</span></span>
         </div>
-        <div style="display:flex; gap:4px; align-items:center;">
-          <div style="height:7px; background:#f59e0b; border-radius:4px; width:${Math.min(100, jB*3.2)}%;" title="June Burden ${jB}%"></div>
-          <div style="height:7px; background:#38bdf8; border-radius:4px; width:${Math.min(100, aB*3.2)}%;" title="Aug Burden ${aB}%"></div>
+        <div style="display:flex; gap:6px; align-items:center; background:#f1f5f9; padding:3px; border-radius:6px;">
+          <div style="height:9px; background:#d97706; border-radius:4px; width:${Math.min(100, jB*3.2)}%;" title="June Burden ${jB}%"></div>
+          <div style="height:9px; background:#1d4ed8; border-radius:4px; width:${Math.min(100, aB*3.2)}%;" title="Aug Burden ${aB}%"></div>
         </div>
       </div>`;
   });
@@ -3731,16 +3915,16 @@ function renderCivicBodies() {
   let html = '';
   SPINE.civic_bodies.forEach(b => {
     const pct = b.pct_before_6pm !== null ? (b.pct_before_6pm * 100).toFixed(1) + '%' : 'NOT FOUND';
-    let badgeCls = 'badge-teal';
-    if (b.pct_before_6pm === 1) badgeCls = 'badge-rose';
-    else if (b.pct_before_6pm === null) badgeCls = 'badge-amber';
+    let pillCls = 'pill-teal';
+    if (b.pct_before_6pm === 1) pillCls = 'pill-rose';
+    else if (b.pct_before_6pm === null) pillCls = 'pill-amber';
     html += `<tr>
       <td><strong>${b.code}</strong></td>
-      <td>${b.name}</td>
+      <td><strong>${b.name}</strong></td>
       <td>${b.decision_role}</td>
       <td class="num">${b.confirmed_meetings || 'NOT FOUND'}</td>
       <td class="num">${b.before_6pm}</td>
-      <td class="num"><span class="badge ${badgeCls}">${pct}</span></td>
+      <td class="num"><span class="pill ${pillCls}">${pct}</span></td>
       <td class="num">${b.workday_before_5pm}</td>
       <td class="num">${b.adjacent_5_to_559pm}</td>
       <td class="num">${b.evening_6pm_plus}</td>
@@ -3750,7 +3934,7 @@ function renderCivicBodies() {
   tbody.innerHTML = html;
 }
 
-// 4. Render Hostile Claims Audit Table
+// 4. Render Hostile Claims Audit Table (Full-page readable table!)
 function filterClaims(status, btn) {
   currentClaimFilter = status;
   btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -3767,18 +3951,18 @@ function renderClaimsTable() {
     const textBlob = `${c.claim_id} ${c.section} ${c.original_claim} ${c.approved_public_wording} ${c.required_caveat} ${c.reviewer_notes}`.toLowerCase();
     if (q && !textBlob.includes(q)) return;
 
-    let badgeCls = 'badge-emerald';
-    if (c.publication_status === 'APPROVED WITH LIMITATION') badgeCls = 'badge-blue';
-    else if (c.publication_status === 'HOLD') badgeCls = 'badge-amber';
-    else if (c.publication_status === 'DO NOT PUBLISH') badgeCls = 'badge-rose';
+    let pillCls = 'pill-emerald';
+    if (c.publication_status === 'APPROVED WITH LIMITATION') pillCls = 'pill-blue';
+    else if (c.publication_status === 'HOLD') pillCls = 'pill-amber';
+    else if (c.publication_status === 'DO NOT PUBLISH') pillCls = 'pill-rose';
 
     html += `<tr>
       <td><strong>${c.claim_id}</strong></td>
-      <td><span class="badge ${badgeCls}">${c.publication_status}</span></td>
-      <td>${c.section}</td>
+      <td><span class="pill ${pillCls}">${c.publication_status}</span></td>
+      <td><strong>${c.section}</strong></td>
       <td>${c.original_claim}</td>
-      <td>${c.approved_public_wording}</td>
-      <td style="color:var(--text-muted);">${c.required_caveat !== 'NONE' ? c.required_caveat : (c.missing_evidence !== 'NONE MATERIAL' ? c.missing_evidence : 'Verified')}</td>
+      <td><strong>${c.approved_public_wording}</strong></td>
+      <td style="color:#475569;">${c.required_caveat !== 'NONE' ? c.required_caveat : (c.missing_evidence !== 'NONE MATERIAL' ? c.missing_evidence : 'Verified from primary record')}</td>
     </tr>`;
   });
   tbody.innerHTML = html || '<tr><td colspan="6" style="text-align:center;">No matching claims found.</td></tr>';
@@ -3786,12 +3970,12 @@ function renderClaimsTable() {
 
 // 5. Render Partisan 2028 Simulator
 const SIM_TARGETS = [
-  { code: '202SSIC', role: 'Secure Dem Base', margin24: 1960, demShare: 0.6926 },
-  { code: '302CGLYN', role: 'Lock Swing Margin', margin24: 184, demShare: 0.5251 },
-  { code: '104JI', role: 'Lock Micro-Margin', margin24: 34, demShare: 0.5234 },
-  { code: '501BWKS', role: 'Urban Cure & Flip', margin24: -450, demShare: 0.68 },
-  { code: '304BAL', role: 'Growth Corridor Shift', margin24: -707, demShare: 0.62 },
-  { code: '402EGLYN', role: 'Mixed-Class Hub Shift', margin24: -1206, demShare: 0.62 }
+  { code: '202SSIC', role: 'Secure Dem Base', margin24: 1960 },
+  { code: '302CGLYN', role: 'Lock Swing Margin', margin24: 184 },
+  { code: '104JI', role: 'Lock Micro-Margin', margin24: 34 },
+  { code: '501BWKS', role: 'Urban Cure & Flip', margin24: -450 },
+  { code: '304BAL', role: 'Growth Corridor Shift', margin24: -707 },
+  { code: '402EGLYN', role: 'Mixed-Class Hub Shift', margin24: -1206 }
 ];
 
 function updateSimulator() {
@@ -3825,25 +4009,24 @@ function updateSimulator() {
 
     const m24Str = t.margin24 >= 0 ? `+${fmtNum(t.margin24)}` : fmtNum(t.margin24);
     const m28Str = projMargin >= 0 ? `+${fmtNum(projMargin)}` : fmtNum(projMargin);
-    const badge = projMargin > 0
-      ? (t.margin24 < 0 ? '<span class="badge badge-emerald">FLIPPED DEM</span>' : '<span class="badge badge-blue">LOCKED DEM</span>')
-      : '<span class="badge badge-amber">GAP REDUCED</span>';
+    const pill = projMargin > 0
+      ? (t.margin24 < 0 ? '<span class="pill pill-emerald">FLIPPED DEM</span>' : '<span class="pill pill-blue">LOCKED DEM</span>')
+      : '<span class="pill pill-amber">GAP REDUCED</span>';
 
     rowsHtml += `<tr>
       <td><strong>${t.code}</strong></td>
       <td>${t.role}</td>
-      <td class="num" style="color:${t.margin24 >= 0 ? '#60a5fa' : '#fda4af'};">${m24Str}</td>
+      <td class="num" style="color:${t.margin24 >= 0 ? '#1d4ed8' : '#be123c'};">${m24Str}</td>
       <td class="num">+${fmtNum(inactGain)}</td>
       <td class="num">+${fmtNum(baseTurnoutGain)}</td>
       <td class="num">+${fmtNum(growthGain)}</td>
-      <td class="num" style="font-weight:700; color:${projMargin >= 0 ? '#34d399' : '#fcd34d'};">${m28Str}</td>
-      <td>${badge}</td>
+      <td class="num" style="font-weight:800; color:${projMargin >= 0 ? '#047857' : '#b45309'};">${m28Str}</td>
+      <td>${pill}</td>
     </tr>`;
   });
 
   document.querySelector('#sim-table tbody').innerHTML = rowsHtml;
 
-  // Also include 500BWKN & 502BWKC countywide contribution
   const pNorth = pMap['500BWKN'];
   const pCent = pMap['502BWKC'];
   const urbanCoreGain = Math.round(
@@ -3854,12 +4037,12 @@ function updateSimulator() {
   const totalCountyGain = total6pGain + urbanCoreGain;
   const new6pMargin = -185 + total6pGain;
 
-  document.getElementById('sim-net-votes').textContent = `+${fmtNum(total6pGain)} Net Dem Votes`;
+  document.getElementById('sim-net-votes').textContent = `+${fmtNum(total6pGain)} Net Votes`;
   document.getElementById('sim-6p-status').textContent =
     new6pMargin >= 0
-      ? `Flips the 6-Precinct Cumulative Basket (-185 in 2024 → +${fmtNum(new6pMargin)} Projected)`
-      : `Narrows 6-Precinct Cumulative Basket (-185 in 2024 → ${fmtNum(new6pMargin)} Projected)`;
-  document.getElementById('sim-county-votes').textContent = `+${fmtNum(totalCountyGain)} Votes (incl. 500BWKN & 502BWKC)`;
+      ? `Flips the 6-Precinct Basket (-185 in 2024 → +${fmtNum(new6pMargin)} Projected)`
+      : `Narrows 6-Precinct Basket (-185 in 2024 → ${fmtNum(new6pMargin)} Projected)`;
+  document.getElementById('sim-county-votes').textContent = `+${fmtNum(totalCountyGain)} Votes`;
   document.getElementById('sim-precincts-won').textContent = `${wonCount} of 6 Priority Precincts Won / Flipped`;
 }
 
@@ -3872,7 +4055,7 @@ function renderPartisanAvevTable() {
     const gap = ((p.nov2026_black_ev_rate - p.nov2026_white_ev_rate) * 100).toFixed(1);
     html += `<tr>
       <td><strong>${p.code}</strong></td>
-      <td>${p.label}</td>
+      <td><strong>${p.label}</strong></td>
       <td>${p.partisan_target || 'Baseline'}</td>
       <td class="num">${fmtNum(p.aug2026_active)}</td>
       <td class="num"><strong>${fmtNum(p.nov2026_avev_cast)}</strong></td>
@@ -3880,10 +4063,10 @@ function renderPartisanAvevTable() {
       <td class="num">${fmtNum(p.nov2026_avev_by_party['D'] || 0)}</td>
       <td class="num">${fmtNum(p.nov2026_avev_by_party['No Primary History'] || 0)}</td>
       <td class="num">${fmtNum(p.nov2026_black_ev_cast)}</td>
-      <td class="num" style="color:#fcd34d; font-weight:700;">${fmtNum(p.nov2026_black_active_no_ev)}</td>
+      <td class="num" style="color:#b45309; font-weight:800;">${fmtNum(p.nov2026_black_active_no_ev)}</td>
       <td class="num">${fmtPct(p.nov2026_black_ev_rate)}</td>
       <td class="num">${fmtPct(p.nov2026_white_ev_rate)}</td>
-      <td class="num" style="color:${gap < 0 ? '#fda4af' : '#6ee7b7'};">${gap > 0 ? '+'+gap : gap} pp</td>
+      <td class="num" style="color:${gap < 0 ? '#be123c' : '#047857'}; font-weight:700;">${gap > 0 ? '+'+gap : gap} pp</td>
     </tr>`;
   });
   tbody.innerHTML = html;
@@ -3907,15 +4090,15 @@ function renderMasterPrecinctTable() {
     if (currentPrecinctFilter === 'CLEAN' && !p.clean_20_24) return;
     html += `<tr>
       <td><strong>${p.code}</strong></td>
-      <td>${p.label}</td>
+      <td><strong>${p.label}</strong></td>
       <td>${p.region}</td>
-      <td><span class="badge badge-purple">${p.cg}</span></td>
+      <td><span class="pill pill-purple">${p.cg}</span></td>
       <td class="num">${fmtNum(p.june2026_total_voters)}</td>
       <td class="num">${fmtNum(p.june2026_inactive_total)}</td>
       <td class="num">${fmtPct(p.june2026_burden_ratio, 2)}</td>
       <td class="num"><strong>${fmtNum(p.aug2026_total)}</strong></td>
       <td class="num"><strong>${fmtNum(p.aug2026_inactive)}</strong></td>
-      <td class="num" style="color:#38bdf8; font-weight:700;">${fmtPct(p.aug2026_burden_ratio, 2)}</td>
+      <td class="num" style="color:#1d4ed8; font-weight:800;">${fmtPct(p.aug2026_burden_ratio, 2)}</td>
       <td class="num">${fmtPct(p.aug2026_inactive_voted_2024_rate, 2)}</td>
       <td class="num">${fmtPct(p.aug2026_inactive_ncoa_rate, 2)}</td>
       <td class="num">${p.aug2026_median_inactive_age}</td>
@@ -3931,7 +4114,7 @@ function renderCgTable() {
   SPINE.comparison_groups.forEach(cg => {
     html += `<tr>
       <td><strong>${cg.cg_id}</strong></td>
-      <td>${cg.name}</td>
+      <td><strong>${cg.name}</strong></td>
       <td>${cg.current_precincts}</td>
       <td class="num">${fmtNum(cg.reg_2020)}</td>
       <td class="num">${fmtNum(cg.ballots_2020)}</td>
@@ -3939,8 +4122,8 @@ function renderCgTable() {
       <td class="num">${fmtNum(cg.reg_2024)}</td>
       <td class="num">${fmtNum(cg.ballots_2024)}</td>
       <td class="num">${fmtPct(cg.turnout_2024, 2)}</td>
-      <td class="num" style="color:${cg.pp_change_20_24 >= 0 ? '#34d399' : '#fda4af'}; font-weight:700;">${cg.pp_change_20_24 >= 0 ? '+'+cg.pp_change_20_24 : cg.pp_change_20_24} pp</td>
-      <td><span class="badge ${cg.case_study_status.includes('Clean') ? 'badge-emerald' : 'badge-blue'}">${cg.case_study_status || 'Exact Group'}</span></td>
+      <td class="num" style="color:${cg.pp_change_20_24 >= 0 ? '#047857' : '#be123c'}; font-weight:800;">${cg.pp_change_20_24 >= 0 ? '+'+cg.pp_change_20_24 : cg.pp_change_20_24} pp</td>
+      <td><span class="pill ${cg.case_study_status.includes('Clean') ? 'pill-emerald' : 'pill-blue'}">${cg.case_study_status || 'Exact Group'}</span></td>
     </tr>`;
   });
   tbody.innerHTML = html;
